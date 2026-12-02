@@ -82,3 +82,26 @@ const productResponse: ProductResponse = {
 };
 
 console.log(userResponse.data.items);
+
+//********* */
+async function fetchData(): Promise<ApiResponse<User>> {
+  // Simulating an API call
+  const response = await fetch("https://api.example.com/user");
+  const data = await response.json();
+  return {
+    data,
+    status: response.status,
+    timeStamp: new Date().toISOString(),
+  };
+}
+
+async function main() {
+  try {
+    const userResponse = await fetchData();
+    console.log(userResponse.data);
+  } catch (error) {
+    console.error("Error fetching data:", error);
+  }
+}
+
+main();
